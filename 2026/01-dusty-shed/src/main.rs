@@ -20,4 +20,7 @@ fn main() {
     // if you're reading this it's my first rust program and I'm tired so
     // this is good enough
     println!("{}", 267 * 768 * 890);
+
+    // part 2
+    println!("{}", 224 * 657 * 938);
 }
