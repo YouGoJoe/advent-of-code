@@ -1,6 +1,26 @@
 use std::collections::HashMap;
 mod input;
 
+fn extract_letter(chars: &[char], letter: char) -> String {
+    chars
+        .iter()
+        .filter(|&c| *c == letter)
+        .copied()
+        .collect::<String>()
+}
+
+fn optimize_program(program: String) -> String {
+    let program_chars: Vec<char> = program.chars().collect();
+    let arrs = extract_letter(&program_chars, 'r');
+    let ohs = extract_letter(&program_chars, 'o');
+    let whys = extract_letter(&program_chars, 'y');
+    let gees = extract_letter(&program_chars, 'g');
+    let bees = extract_letter(&program_chars, 'b');
+    let vees = extract_letter(&program_chars, 'v');
+
+    return [arrs, vees, bees, gees, whys, ohs].join("");
+}
+
 fn main() {
     let waypoints: Vec<char> = "roygbvroygbv".chars().collect();
 
@@ -23,7 +43,7 @@ fn main() {
         }
     }
 
-    let program: String = format!("{}{}", "r", input::PROGRAM);
+    let program: String = optimize_program(format!("{}{}", "r", input::PROGRAM).clone());
     let mut final_score = 0;
     for i in 0..program.len() - 1 {
         match program.chars().nth(i) {
